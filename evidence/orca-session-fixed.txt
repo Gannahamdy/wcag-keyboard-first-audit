@@ -1,0 +1,87 @@
+Orca 46.1 on Chromium 159, Linux. fixed-demo/index.html, 27 December 2026.
+Key presses and speech merged by timestamp. Spoken key names are removed.
+"page state" lines come from the browser, not from Orca.
+
+## 1. Products
+15:18:51 [h] next heading
+      Orca: "Products heading level 1."
+15:18:52 [Tab] next control
+      Orca: "Sort products combo box."
+      Orca: "Name (A to Z)"
+      Orca: "opens menu"
+      Orca: "Focus mode"
+15:18:53 [Down] second sort option
+      Orca: "Sorted by Name (Z to A)"
+15:18:54 [Down] third sort option
+      Orca: "Sorted by Price (low to high)"
+   -- page state: Products – Fixed demo shop | focus on sort
+15:18:55 [Tab] next control
+      Orca: "List with 3 items."
+      Orca: "Onesie link heading level 2."
+      Orca: "Browse mode"
+15:18:55 [Tab] next control
+      Orca: "Add to cart Onesie push button."
+15:18:56 [Return] add to cart
+      Orca: "Remove Onesie"
+      Orca: "Onesie added to cart. Cart: 1 item."
+   -- page state: Products – Fixed demo shop | focus on BUTTON
+
+## 2. Cart
+15:18:58 [shift+Tab] back to the cart link
+      Orca: "Onesie link heading level 2."
+15:18:59 [shift+Tab] back to the cart link
+      Orca: "leaving list."
+      Orca: "Sort products combo box."
+      Orca: "Price (low to high)"
+      Orca: "opens menu"
+      Orca: "Focus mode"
+15:18:59 [shift+Tab] back to the cart link
+      Orca: "leaving main content."
+      Orca: "banner"
+      Orca: "Cart, 1 item link."
+      Orca: "Browse mode"
+15:19:00 [Return] open the cart
+      Orca: "Your cart."
+      Orca: "Your cart"
+   -- page state: Your cart – Fixed demo shop | focus on H1
+
+## 3. Checkout
+15:19:02 [Tab] next control
+      Orca: "Checkout link."
+15:19:02 [Return] Checkout
+      Orca: "Checkout: your information"
+   -- page state: Checkout: your information – Fixed demo shop | focus on H1
+15:19:04 [Tab] next control
+      Orca: "form"
+      Orca: "First name (required) entry required."
+      Orca: "Focus mode"
+15:19:05 [Tab] next control
+      Orca: "Last name (required) entry required."
+15:19:05 [Tab] next control
+      Orca: "Zip or postal code (required) entry required."
+15:19:06 [Tab] next control
+      Orca: "Cancel push button."
+      Orca: "Browse mode"
+15:19:07 [Tab] next control
+      Orca: "Continue push button."
+15:19:08 [Return] submit the empty form
+      Orca: "First name (required) entry required."
+      Orca: "invalid entry."
+      Orca: "Enter your first name."
+      Orca: "Focus mode"
+      Orca: "Enter your first name"
+   -- page state: Checkout: your information – Fixed demo shop | focus on first
+15:19:09 [type Mona] first name
+15:19:10 [Tab] next control
+      Orca: "Last name (required) entry required."
+      Orca: "invalid entry."
+      Orca: "Enter your last name."
+15:19:10 [type Ali] last name
+15:19:11 [Tab] next control
+      Orca: "Zip or postal code (required) entry required."
+      Orca: "invalid entry."
+15:19:12 [type 11511] zip
+15:19:12 [Return] submit with Enter from the Zip field
+      Orca: "Order complete."
+      Orca: "Browse mode"
+   -- page state: Order complete – Fixed demo shop | focus on H1

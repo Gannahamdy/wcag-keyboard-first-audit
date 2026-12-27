@@ -1,0 +1,240 @@
+{
+ "login": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": ".login_logo",
+      "s": "Some page content is not contained by landmarks"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ "login-error": {
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "h3",
+      "s": "ARIA role alert is not allowed for given element"
+     }
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": ".login_logo",
+      "s": "Some page content is not contained by landmarks"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ "inventory": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "why": [
+     "Element's background color could not be determined due to a pseudo element"
+    ],
+    "t": [
+     ".active_option",
+     "select"
+    ]
+   }
+  ]
+ },
+ "menu-open": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "why": [
+     "Element's background color could not be determined due to a pseudo element"
+    ],
+    "t": [
+     ".active_option",
+     "select"
+    ]
+   }
+  ]
+ },
+ "checkout-1": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ "checkout-1-error": {
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "h3",
+      "s": "ARIA role alert is not allowed for given element"
+     }
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ "cart": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ "checkout-2": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ "complete": {
+  "violations": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "nodes": [
+     {
+      "t": "html",
+      "s": "Page must have a level-one heading"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ }
+}

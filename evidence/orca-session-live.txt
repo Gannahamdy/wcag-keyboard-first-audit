@@ -1,0 +1,337 @@
+Orca 46.1 on Chromium 159, Linux. https://www.saucedemo.com, 27 December 2026.
+Key presses and speech merged by timestamp. Spoken key names ("tab", "return") are removed.
+"page state" lines come from the browser, not from Orca.
+
+## 1. Log in
+15:02:31 [h] next heading
+      Orca: "Accepted usernames are: heading level 4."
+15:02:32 [h] next heading
+      Orca: "Password for all users: heading level 4."
+15:02:32 [ctrl+Home] top of page
+      Orca: "leaving main content."
+      Orca: "Swag Labs."
+15:02:33 [Tab] next control
+      Orca: "main content"
+      Orca: "form Login"
+      Orca: "Username entry."
+      Orca: "Focus mode"
+15:02:34 [Tab] next control
+      Orca: "Password password text."
+15:02:35 [Tab] next control
+      Orca: "Login push button."
+      Orca: "Browse mode"
+15:02:35 [Return] submit the empty form
+      Orca: "Epic sadface: Username is required"
+   -- page state: / | cart=undefined | focus=INPUT#login-button
+15:02:37 [shift+Tab] back towards the fields
+      Orca: "Dismiss error push button."
+15:02:38 [shift+Tab] previous
+      Orca: "Password password text."
+      Orca: "Focus mode"
+15:02:39 [shift+Tab] previous
+      Orca: "Username entry."
+15:02:39 [type standard_user] username
+15:02:40 [Tab] next control
+      Orca: "Password password text."
+15:02:41 [type secret_sauce] password
+15:02:42 [Return] log in
+      (silence)
+   -- page state: /inventory.html | cart=Cart, empty | focus=BODY#
+
+## 2. Find a product
+15:02:44 [h] is there a heading?
+      (silence)
+15:02:45 [Down] read next line
+      (silence)
+15:02:46 [Down] read next line
+      (silence)
+15:02:47 [Tab] next control
+      (silence)
+15:02:47 [Tab] next control
+      Orca: "Sort products combo box."
+      Orca: "Name (A to Z)"
+      Orca: "opens menu"
+   -- page state: /inventory.html | cart=Cart, empty | focus=SELECT#
+15:02:48 [Down] try the second sort option
+      (silence)
+   -- page state: /inventory.html | cart=Cart, empty | focus=BODY#
+15:02:50 [Down] try the third sort option
+      (silence)
+   -- page state: /inventory.html | cart=Cart, empty | focus=BODY#
+15:02:51 [Tab] next control
+      Orca: "Sort products combo box."
+      Orca: "Name (Z to A)"
+      Orca: "opens menu"
+15:02:52 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+      Orca: "Browse mode"
+15:02:53 [Tab] next control
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:02:53 [ctrl+Home] top
+      Orca: "leaving main content."
+      Orca: "banner"
+      Orca: "Open Menu push button."
+      Orca: "Open Menu image."
+15:02:54 [Down] read next line
+      Orca: "Swag Labs."
+15:02:55 [Down] read next line
+      Orca: "Cart, empty push button clickable."
+15:02:55 [Down] read next line
+      Orca: "banner Products."
+      Orca: "Name (Z to A)"
+15:02:56 [Down] read next line
+      Orca: "Sort products combo box."
+      Orca: "Name (Z to A)"
+      Orca: "opens menu"
+15:02:57 [Down] read next line
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:02:57 [Down] read next line
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:02:58 [h] is there a heading?
+      Orca: "No more headings."
+
+## 3. Add a product to the cart
+15:03:09 [ctrl+Home] top
+      Orca: "leaving main content."
+      Orca: "banner"
+      Orca: "Open Menu push button."
+      Orca: "Open Menu image."
+15:03:10 [b] next button
+      Orca: "Cart, empty push button clickable."
+15:03:11 [b] next button
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:03:12 [b] next button
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:03:13 [b] next button
+      Orca: "Add to cart push button."
+   -- page state: /inventory.html | cart=Cart, empty | focus=BUTTON#add-to-cart-test.allthethings()-t-shirt-(red)
+15:03:13 [Return] add to cart
+      (silence)
+   -- page state: /inventory.html | cart=Cart, 1 items | focus=BODY#
+15:03:15 [Down] what is here now?
+      Orca: "View details for Sauce Labs Onesie push button."
+15:03:16 [Up] previous line
+      Orca: "Remove push button."
+15:03:17 [Up] previous line
+      Orca: "$15.99."
+
+## 4. Open the cart
+15:03:18 [ctrl+Home] top
+      Orca: "leaving main content."
+      Orca: "banner"
+      Orca: "Open Menu push button."
+      Orca: "Open Menu image."
+15:03:19 [b] next button
+      Orca: "Cart, 1 items push button clickable."
+15:03:19 [Return] open the cart
+      (silence)
+   -- page state: /inventory.html | cart=Cart, 1 items | focus=BODY#
+15:03:21 [Return] open the cart, second try
+      (silence)
+   -- page state: /inventory.html | cart=Cart, 1 items | focus=BODY#
+15:03:23 [KP_Divide] Orca mouse-click command (workaround)
+      (silence)
+   -- page state: /cart.html | cart=Cart, 1 items | focus=BODY#
+15:03:25 [Down] what is here now?
+      (silence)
+15:03:26 [Down] read next line
+      (silence)
+15:03:27 [Tab] next control
+      Orca: "Open Menu push button."
+15:03:27 [ctrl+Home] top
+      Orca: "Open Menu."
+      Orca: "Open Menu image."
+15:03:28 [Down] read next line
+      Orca: "Swag Labs."
+15:03:29 [Down] read next line
+      Orca: "Cart, 1 items push button clickable."
+15:03:29 [Down] read next line
+      Orca: "banner Your Cart."
+15:03:30 [Down] read next line
+      Orca: "main content"
+      Orca: "QTY."
+      Orca: "Description."
+15:03:31 [Down] read next line
+      Orca: "1."
+15:03:31 [Down] read next line
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:03:32 [Down] read next line
+      Orca: "This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and"
+15:03:32 [Down] read next line
+      Orca: "comfy ringspun combed cotton."
+15:03:33 [Down] read next line
+      Orca: "$15.99."
+15:03:33 [h] is there a heading?
+      Orca: "No more headings."
+   -- page state: /cart.html | cart=Cart, 1 items | focus=BODY#
+
+## 5. Checkout form (session paused and resumed on the cart page)
+15:04:25 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:04:26 [Tab] next control
+      Orca: "Remove push button."
+15:04:27 [Tab] next control
+      Orca: "Continue Shopping push button."
+15:04:27 [Tab] next control
+      Orca: "Checkout push button."
+15:04:28 [Return] Checkout
+      (silence)
+   -- page state: /checkout-step-one.html | cart=Cart, 1 items | focus=BODY#
+15:04:30 [Down] what is here now?
+      Orca: "Swag Labs."
+15:04:31 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "form Checkout information"
+      Orca: "First Name entry."
+      Orca: "Focus mode"
+15:04:32 [Tab] next control
+      Orca: "Last Name entry."
+15:04:32 [Tab] next control
+      Orca: "Zip/Postal Code entry."
+15:04:33 [Tab] next control
+      Orca: "Cancel push button."
+      Orca: "Browse mode"
+15:04:34 [Tab] next control
+      Orca: "Continue push button."
+15:04:34 [Return] submit the empty form
+      Orca: "Error: First Name is required"
+   -- page state: /checkout-step-one.html | cart=Cart, 1 items | focus=INPUT#continue
+15:04:36 [shift+Tab] back towards the fields
+      Orca: "Cancel push button."
+15:04:37 [shift+Tab] back towards the fields
+      Orca: "Dismiss error push button."
+15:04:37 [shift+Tab] back towards the fields
+      Orca: "Zip/Postal Code entry."
+      Orca: "Focus mode"
+15:04:38 [shift+Tab] back towards the fields
+      Orca: "Last Name entry."
+15:04:39 [shift+Tab] back towards the fields
+      Orca: "First Name entry."
+15:04:39 [type Mona] first name
+15:04:40 [Tab] next control
+      Orca: "Last Name entry."
+15:04:41 [type Ali] last name
+15:04:41 [Tab] next control
+      Orca: "Zip/Postal Code entry."
+15:04:42 [type 11511] zip
+15:04:43 [Return] submit with Enter from the Zip field
+      (silence)
+   -- page state: /cart.html | cart=Cart, 1 items | focus=BODY#
+15:04:45 [Down] what is here now?
+      (silence)
+
+## 6. Second attempt, using the Continue button
+15:04:58 [Tab] next control
+      (silence)
+15:04:59 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+      Orca: "Browse mode"
+15:04:59 [Tab] next control
+      Orca: "Remove push button."
+15:05:00 [Tab] next control
+      Orca: "Continue Shopping push button."
+15:05:01 [Tab] next control
+      Orca: "Checkout push button."
+15:05:01 [Return] Checkout
+      (silence)
+15:05:03 [Tab] next control
+      (silence)
+15:05:04 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "form Checkout information"
+      Orca: "First Name entry."
+      Orca: "Focus mode"
+15:05:04 [type Mona] first name (typed again)
+15:05:05 [Tab] next control
+      Orca: "Last Name entry."
+15:05:06 [type Ali] last name (typed again)
+15:05:06 [Tab] next control
+      Orca: "Zip/Postal Code entry."
+15:05:07 [type 11511] zip (typed again)
+15:05:08 [Tab] next control
+      Orca: "Cancel push button."
+      Orca: "Browse mode"
+15:05:08 [Tab] next control
+      Orca: "Continue push button."
+15:05:09 [Return] Continue
+      (silence)
+   -- page state: /checkout-step-two.html | cart=Cart, 1 items | focus=BODY#
+
+## 7. Overview and finish
+15:05:11 [Tab] next control
+      (silence)
+15:05:12 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:05:13 [ctrl+Home] top
+      Orca: "leaving main content."
+      Orca: "banner"
+      Orca: "Open Menu push button."
+      Orca: "Open Menu image."
+15:05:13 [Down] read next line
+      Orca: "Swag Labs."
+15:05:14 [Down] read next line
+      Orca: "Cart, 1 items push button clickable."
+15:05:14 [Down] read next line
+      Orca: "banner Checkout: Overview."
+15:05:15 [Down] read next line
+      Orca: "main content"
+      Orca: "QTY."
+      Orca: "Description."
+15:05:15 [Down] read next line
+      Orca: "1."
+15:05:16 [Down] read next line
+      Orca: "View details for Test.allTheThings() T-Shirt (Red) push button."
+15:05:16 [Down] read next line
+      Orca: "This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and"
+15:05:17 [Down] read next line
+      Orca: "comfy ringspun combed cotton."
+15:05:17 [Down] read next line
+      Orca: "$15.99."
+15:05:18 [Down] read next line
+      Orca: "Payment Information:"
+15:05:19 [Down] read next line
+      Orca: "SauceCard #31337."
+15:05:19 [Down] read next line
+      Orca: "Shipping Information:"
+15:05:20 [Down] read next line
+      Orca: "Free Pony Express Delivery!"
+15:05:20 [Down] read next line
+      Orca: "Price Total."
+15:05:21 [Down] read next line
+      Orca: "Item total: $15.99."
+15:05:21 [Down] read next line
+      Orca: "Tax: $1.28."
+15:05:22 [Tab] next control
+      Orca: "Cancel push button."
+15:05:22 [Tab] next control
+      Orca: "Finish push button."
+15:05:23 [Return] Finish
+      (silence)
+   -- page state: /checkout-complete.html | cart=Cart, empty | focus=BODY#
+15:05:25 [Down] what is here now?
+      Orca: "Swag Labs."
+15:05:26 [Tab] next control
+      Orca: "leaving banner."
+      Orca: "main content"
+      Orca: "Back Home push button."
+15:05:26 [h] next heading
+      Orca: "Wrapping to top."
+      Orca: "Thank you for your order! heading level 2."
+15:05:27 [Down] read next line
+      Orca: "Your order has been dispatched, and will arrive just as fast as the"
+15:05:28 [Up] previous line
+      Orca: "Thank you for your order! heading level 2."
+15:05:29 [Up] previous line
+      Orca: "Pony Express image."

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products – Fixed demo shop</title>
+<style>
+  :root { --ink:#132322; --brand:#18583a; --go:#3ddc91; --line:#6d7584; --err:#b3180f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:#fff; }
+  /* F-02: one visible focus style for every control */
+  :focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:8px 16px; border-bottom:1px solid #ccc; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  button, .btn { font:inherit; min-height:44px; min-width:44px; padding:8px 16px; border:1px solid var(--ink); border-radius:4px; background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:.3em; }
+  .go { background:var(--go); }
+  .products { list-style:none; padding:0; }
+  .products li { border:1px solid #ccc; border-radius:6px; padding:16px; margin:12px 0; }
+  .products h2 { margin:0; font-size:1.2rem; }
+  .products a { color:var(--brand); }
+  label { display:block; font-weight:600; margin:16px 0 8px; }
+  /* F-12: input boundary 4.6:1 against white instead of 1.17:1 */
+  input, select { font:inherit; width:100%; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); }
+  input[aria-invalid=true] { border:2px solid var(--err); }
+  .msg { color:var(--err); margin:8px 0 0; }
+  .msg:empty { display:none; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  dialog { margin:0; height:100%; max-height:none; width:300px; border:0; border-right:1px solid var(--ink); }
+  dialog::backdrop { background:rgb(0 0 0 / .4); }
+  dialog ul { list-style:none; padding:0; }
+  dialog li { margin:8px 0; }
+  .actions { display:flex; gap:16px; margin-top:24px; }
+</style>
+</head>
+<body>
+<header>
+  <button type="button" id="menu-btn" aria-haspopup="dialog">Menu</button>
+  <span>Fixed demo shop</span>
+  <!-- F-01: a real link with an href, so Tab reaches it and Enter opens it -->
+  <a class="btn" id="cart-link" href="#/cart">Cart, <span id="cart-count">0 items</span></a>
+</header>
+
+<!-- F-06: native modal dialog. Focus moves in, stays in, and returns to the Menu button -->
+<dialog id="menu" aria-label="Menu">
+  <button type="button" id="menu-close">Close menu</button>
+  <nav aria-label="Main"><ul>
+    <li><a href="#/products">All items</a></li>
+    <li><a href="#/cart">Cart</a></li>
+  </ul></nav>
+</dialog>
+
+<main id="main"></main>
+
+<!-- F-03: the live region exists before anything is written to it -->
+<p id="status" role="status" class="vh"></p>
+
+<script>
+const items = [
+  { id: 'backpack', name: 'Backpack', price: 29.99, text: 'A slim pack with laptop and tablet protection.' },
+  { id: 'bike-light', name: 'Bike Light', price: 9.99, text: 'Water-resistant, three lighting modes.' },
+  { id: 'onesie', name: 'Onesie', price: 7.99, text: 'Three-snap closure, reinforced seams.' },
+];
+const cart = new Set();
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const count = () => `${cart.size} ${cart.size === 1 ? 'item' : 'items'}`;
+const say = t => { $('#status').textContent = ''; setTimeout(() => { $('#status').textContent = t; }, 200); };
+const updateCount = () => { $('#cart-count').textContent = count(); };
+const compare = {
+  az: (a, b) => a.name.localeCompare(b.name),
+  za: (a, b) => b.name.localeCompare(a.name),
+  lohi: (a, b) => a.price - b.price,
+  hilo: (a, b) => b.price - a.price,
+};
+
+const views = {
+  products: {
+    title: 'Products',
+    html: () => `
+      <h1 tabindex="-1">Products</h1>
+      <label for="sort">Sort products</label>
+      <select id="sort">
+        <option value="az">Name (A to Z)</option>
+        <option value="za">Name (Z to A)</option>
+        <option value="lohi">Price (low to high)</option>
+        <option value="hilo">Price (high to low)</option>
+      </select>
+      <ul class="products" id="list"></ul>`,
+    init() {
+      const label = i => `${cart.has(i.id) ? 'Remove' : 'Add to cart'} <span class="vh">${i.name}</span>`;
+      const draw = () => {
+        $('#list').innerHTML = [...items].sort(compare[$('#sort').value]).map(i => `
+          <li>
+            <!-- F-07, F-08: product name is a heading that holds a real link -->
+            <h2><a href="#/product/${i.id}">${i.name}</a></h2>
+            <p>$${i.price}</p>
+            <button type="button" data-id="${i.id}">${label(i)}</button>
+          </li>`).join('');
+      };
+      draw();
+      // F-05: only the list is redrawn. The select stays in the page and keeps focus
+      $('#sort').addEventListener('change', e => { draw(); say(`Sorted by ${e.target.selectedOptions[0].text}`); });
+      // F-03, F-04: same button element, new label, and the result is announced
+      $('#list').addEventListener('click', e => {
+        const button = e.target.closest('button');
+        if (!button) return;
+        const item = items.find(x => x.id === button.dataset.id);
+        const adding = !cart.has(item.id);
+        if (adding) cart.add(item.id); else cart.delete(item.id);
+        button.innerHTML = label(item);
+        updateCount();
+        say(`${item.name} ${adding ? 'added to' : 'removed from'} cart. Cart: ${count()}.`);
+      });
+    },
+  },
+  product: {
+    title: id => items.find(i => i.id === id).name,
+    html: id => {
+      const i = items.find(x => x.id === id);
+      return `<h1 tabindex="-1">${i.name}</h1><p>${i.text}</p><p>$${i.price}</p><a class="btn" href="#/products">Back to products</a>`;
+    },
+  },
+  cart: {
+    title: 'Your cart',
+    html: () => `
+      <h1 tabindex="-1">Your cart</h1>
+      ${cart.size
+        ? `<ul>${items.filter(i => cart.has(i.id)).map(i => `<li>${i.name}, $${i.price}</li>`).join('')}</ul>
+           <a class="btn go" id="checkout" href="#/checkout">Checkout</a>`
+        : '<p>Your cart is empty.</p>'}`,
+  },
+  checkout: {
+    title: 'Checkout: your information',
+    html: () => `
+      <h1 tabindex="-1">Checkout: your information</h1>
+      <!-- F-10 visible labels, F-11 autocomplete, F-09 each error tied to its own field -->
+      <form id="form" novalidate>
+        <label for="first">First name (required)</label>
+        <input id="first" name="first" autocomplete="given-name" required aria-describedby="first-msg">
+        <p class="msg" id="first-msg"></p>
+        <label for="last">Last name (required)</label>
+        <input id="last" name="last" autocomplete="family-name" required aria-describedby="last-msg">
+        <p class="msg" id="last-msg"></p>
+        <label for="zip">Zip or postal code (required)</label>
+        <input id="zip" name="zip" autocomplete="postal-code" required aria-describedby="zip-msg">
+        <p class="msg" id="zip-msg"></p>
+        <div class="actions">
+          <!-- D-01: Cancel is not a submit button, so Enter in a field cannot trigger it -->
+          <button type="button" id="cancel">Cancel</button>
+          <button type="submit" class="go" id="continue">Continue</button>
+        </div>
+      </form>`,
+    init() {
+      const names = { first: 'first name', last: 'last name', zip: 'zip or postal code' };
+      $('#cancel').addEventListener('click', () => { location.hash = '#/cart'; });
+      $('#form').addEventListener('submit', e => {
+        e.preventDefault();
+        const bad = [];
+        for (const field of e.target.querySelectorAll('input')) {
+          const missing = !field.value.trim();
+          if (missing) { field.setAttribute('aria-invalid', 'true'); bad.push(field); }
+          else field.removeAttribute('aria-invalid');
+          $(`#${field.id}-msg`).textContent = missing ? `Enter your ${names[field.id]}` : '';
+        }
+        if (bad.length) { bad[0].focus(); return; }
+        cart.clear();
+        updateCount();
+        location.hash = '#/complete';
+      });
+    },
+  },
+  complete: {
+    title: 'Order complete',
+    html: () => `
+      <!-- F-14: the tick is decoration, the heading already says it -->
+      <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#18583a" stroke-width="3"/></svg>
+      <h1 tabindex="-1">Order complete</h1>
+      <p>Thank you for your order.</p>
+      <a class="btn" href="#/products">Back to products</a>`,
+  },
+};
+
+// F-04, F-13: every view change gets its own title and moves focus to its heading
+function show(first) {
+  const [, name, id] = location.hash.split('/');
+  const known = views[name] && (name !== 'product' || items.some(i => i.id === id));
+  const view = known ? views[name] : views.products;
+  if ($('#menu').open) $('#menu').close();
+  main.innerHTML = view.html(id);
+  view.init?.();
+  const title = typeof view.title === 'function' ? view.title(id) : view.title;
+  document.title = `${title} – Fixed demo shop`;
+  if (first) return;
+  scrollTo(0, 0);
+  main.querySelector('h1').focus();
+  // Orca does not always read the heading when the link you pressed was inside the replaced content,
+  // so the view name also goes to the live region
+  say(title);
+}
+addEventListener('hashchange', () => show(false));
+$('#menu-btn').addEventListener('click', () => $('#menu').showModal());
+$('#menu-close').addEventListener('click', () => $('#menu').close());
+show(true);
+</script>
+</body>
+</html>
